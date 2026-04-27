@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen de Anatomía - 100 Puntos</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; color: #1c1e21; padding: 15px; }
+        .quiz-container { background: white; max-width: 500px; margin: auto; padding: 20px; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #d9534f; font-size: 24px; }
+        .pregunta-card { margin-bottom: 25px; padding: 15px; border: 1px solid #e1e4e8; border-radius: 10px; }
+        .pregunta-texto { font-weight: bold; margin-bottom: 12px; display: block; }
+        .opcion { display: block; background: #f8f9fa; border: 1px solid #ddd; padding: 10px; margin-bottom: 8px; border-radius: 8px; cursor: pointer; text-align: left; width: 100%; font-size: 15px; }
+        .opcion:active { background: #e2e6ea; }
+        input[type="radio"] { margin-right: 10px; }
+        .btn-finalizar { background: #28a745; color: white; border: none; padding: 15px; width: 100%; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        #resultado { display: none; text-align: center; margin-top: 25px; padding: 20px; border-radius: 10px; font-size: 22px; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>Evaluación de Anatomía</h1>
+    <div id="quiz"></div>
+    <button class="btn-finalizar" onclick="verificarExamen()">Enviar y Ver Puntaje</button>
+    <div id="resultado"></div>
+</div>
+
+<script>
+    const misPreguntas = [
+        { q: "¿Cuál es el hueso más largo del cuerpo humano?", options: ["Húmero", "Fémur", "Tibia"], correct: 1 },
+        { q: "¿Cuántas costillas tiene el ser humano (en total)?", options: ["24", "12", "22"], correct: 0 },
+        { q: "¿Cuál es el músculo que separa el tórax del abdomen?", options: ["Recto abdominal", "Trapecio", "Diafragma"], correct: 2 },
+        { q: "¿Cómo se llama la primera vértebra cervical?", options: ["Axis", "Atlas", "C3"], correct: 1 },
+        { q: "¿Cuál es el órgano más grande del cuerpo?", options: ["Hígado", "Cerebro", "Piel"], correct: 2 },
+        { q: "¿Qué nombre recibe la unión de dos o más huesos?", options: ["Tendón", "Articulación", "Ligamento"], correct: 1 },
+        { q: "¿Dónde se encuentran los huesecillos Martillo, Yunque y Estribo?", options: ["Oído medio", "Nariz", "Pie"], correct: 0 },
+        { q: "¿Cómo se llama el pigmento que da color a la piel?", options: ["Hemoglobina", "Melanina", "Queratina"], correct: 1 },
+        { q: "¿Cuál es el principal hueso de la frente?", options: ["Frontal", "Parietal", "Occipital"], correct: 0 },
+        { q: "¿Qué tipo de tejido es la sangre?", options: ["Epitelial", "Muscular", "Conectivo"], correct: 2 },
+        // Puedes seguir añadiendo hasta completar las 20 preguntas...
+        { q: "¿Cuál es la unidad funcional del riñón?", options: ["Neurona", "Nefrona", "Alvéolo"], correct: 1 },
+        { q: "¿Qué hueso es conocido como la 'paleta' en la espalda?", options: ["Clavícula", "Esternón", "Escápula"], correct: 2 },
+        { q: "¿Cuántos lóbulos tiene el pulmón derecho?", options: ["2", "3", "4"], correct: 1 },
+        { q: "¿Cuál es el tendón más fuerte del cuerpo?", options: ["Rotuliano", "De Aquiles", "Bicipital"], correct: 1 },
+        { q: "¿Qué parte del corazón bombea sangre oxigenada al cuerpo?", options: ["Ventrículo izquierdo", "Aurícula derecha", "Ventrículo derecho"], correct: 0 },
+        { q: "¿Dónde se produce la bilis?", options: ["Páncreas", "Vesícula biliar", "Hígado"], correct: 2 },
+        { q: "¿Cuál es el hueso más pequeño del cuerpo?", options: ["Estribo", "Falange", "Cigomático"], correct: 0 },
+        { q: "¿Cómo se llama la membrana que recubre los pulmones?", options: ["Pericardio", "Pleura", "Peritoneo"], correct: 1 },
+        { q: "¿Cuántos dientes tiene un adulto promedio?", options: ["30", "34", "32"], correct: 2 },
+        { q: "¿Qué hueso forma la rodilla?", options: ["Rótula", "Calcáneo", "Cúbito"], correct: 0 }
+    ];
+
+    const container = document.getElementById('quiz');
+
+    function cargarPreguntas() {
+        misPreguntas.forEach((p, index) => {
+            let html = `
+                <div class="pregunta-card">
+                    <span class="pregunta-texto">${index + 1}. ${p.q}</span>
+            `;
+            p.options.forEach((opt, i) => {
+                html += `
+                    <label class="opcion">
+                        <input type="radio" name="p${index}" value="${i}"> ${opt}
+                    </label>
+                `;
+            });
+            html += `</div>`;
+            container.innerHTML += html;
+        });
+    }
+
+    function verificarExamen() {
+        let puntaje = 0;
+        misPreguntas.forEach((p, index) => {
+            const selector = `input[name="p${index}"]:checked`;
+            const respuesta = document.querySelector(selector);
+            if (respuesta && parseInt(respuesta.value) === p.correct) {
+                puntaje += 5;
+            }
+        });
+
+        const resDiv = document.getElementById('resultado');
+        resDiv.style.display = "block";
+        resDiv.style.background = puntaje === 100 ? "#d4edda" : "#f8d7da";
+        resDiv.innerHTML = `<h3>Resultado Final</h3>
+                            <p style="font-size: 30px; margin: 10px 0;">${puntaje} / 100</p>`;
+        
+        if(puntaje === 100) {
+            resDiv.innerHTML += "<strong>¡Perfecto! Eres un experto.</strong>";
+        }
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    cargarPreguntas();
+</script>
+
+</body>
+</html>
